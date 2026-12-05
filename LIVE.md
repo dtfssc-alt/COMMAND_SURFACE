@@ -2,7 +2,7 @@
 作業版 — 正式SAVE v001 / rev001 を基点とする。未昇格。
 
 ## 唯一NEXT
-β0.0.4-dry-run候補のGUI通信アダプタ機械検査とMac実機準備。LAN用TLS/ペアリング検討を継続。CoreMIDI・前面限定試験と現行コマンド一覧取得は実機利用可能時。
+実機取得済みLogicキーコマンドTSVの解析・インポートと自動永続化を優先。既存配置IDを保全し、未割当や同名異カテゴリを区別する。並行して既存dry-run候補検査とMac制御試験を準備。
 
 ## 現時点の確定要求
 - 対象はiPad Air第3世代のようなiPadで使うLogic Proのキーコマンド画面のみ。ユーザーは純正のキーコマンド画面しか使わない。
@@ -56,3 +56,6 @@ bridge/dry_run_server.py と test_dry_run_server.py、research/09_TRANSPORT.md�
 
 ## R05 通信検査・GUI接続候補
 サーバーと試験コードのGit blob SHA一致確認、Linuxコンテナでunittest 3群合格（1.517秒）。research-currentのpublicにβ0.0.4-dry-run候補を配置。ループバック限定、手動トークン・status確認、非同期POST、応答のexecuted=false確認、再送なし、同時送信抑制。トークン検証は最初の命令時。GUIアダプタ未実行検査。main β0.0.3および正式SAVE変更なし。Actions未使用。research/10_DRY_RUN.md。
+
+## 自動保存の確定要求
+ユーザー指示: 道具として毎回保存を要求しない。盤面、色、位置、コマンド一覧、実行マッピングは変更時に自動保存し再起動時復元。既存localStorage自動保存を維持し、Mac側永続化・バックアップ・端末移行を検討。認証情報は一般配置JSONに含めず安全な専用保管を使用。保存失敗は明示。手動JSON入出力は保険。Logic実機からTSV取得済みだが公開リポにはユーザー固有の割当原本を無断転載しない。インポータと合成テストデータを優先。実装・検証は次工程。詳細 research/11_PERSISTENCE.md。
