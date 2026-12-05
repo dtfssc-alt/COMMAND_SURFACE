@@ -2,7 +2,7 @@
 作業版 — 正式SAVE v001 / rev001 を基点とする。未昇格。
 
 ## 唯一NEXT
-CoreMIDI割当の安全な一括登録方法を調査（既存.cs等の読み取り専用比較、OSC候補も検討）しGUI/Bridge統合へ。Logic本体・Mac再起動後の永続性は別途検査。
+Logic .csの内部ID取得経路を調査。既知3件の読み取り・再構築の検証を別ファイルで行い、原本の書換えは実機比較まで保留。GUI/Bridge統合も継続。
 
 ## 現時点の確定要求
 - 対象はiPad Air第3世代のようなiPadで使うLogic Proのキーコマンド画面のみ。ユーザーは純正のキーコマンド画面しか使わない。
@@ -80,3 +80,6 @@ bridge/dry_run_server.py と test_dry_run_server.py、research/09_TRANSPORT.md�
 
 ## 他音源共存実機合格（2026-12-05）
 ユーザー報告: 普段の制作環境でLogicのみ意図通り反応、他音源の誤発音なし、パラメータ・操作子変化なし。現行3命令・現行環境に限り非干渉を受入。CoreMIDIを主実行経路の第一候補に採用。全命令・全MIDI機器への一般化は未検証。一括登録、Logic/Mac再起動、iPad接続は未解決。main/正式SAVE不変。
+
+## .cs構造解析（2026-12-05）
+ユーザー添付原本95992 bytes、MROF/FCSS、LE32長さ、12byte以降のフラットchunk走査が末尾まで一致。RDAF577、RGSC20、UDOM17、その他14。RDAF payload[2]==9の57件、payload offset46の1byte tag/1byte lengthフィールド候補を全件解析。payload[6:10] LE32の28種内部ID候補、正式名称一致8種。play=3 stop=5 tuner=1299。既存機材のplay/stopとも一致。原本非公開、無変更。一括登録の生成・読込は未検証。read-only scanner追加、GitHub Actionsなし。詳細 research/13_CS_FORMAT.md。
