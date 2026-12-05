@@ -2,7 +2,7 @@
 作業版 — 正式SAVE v001 / rev001 を基点とする。未昇格。
 
 ## 唯一NEXT
-β0.0.7-dry-runのブラウザ統合検査を実施し、Mac実機制御試験へ進む。
+CoreMIDI専用ゾーンの再起動後維持、他音源への非干渉、未キー割当コマンドの直接実行を実機確認。割当一括登録の安全な方法を調査しGUI/Bridge統合へ。
 
 ## 現時点の確定要求
 - 対象はiPad Air第3世代のようなiPadで使うLogic Proのキーコマンド画面のみ。ユーザーは純正のキーコマンド画面しか使わない。
@@ -68,3 +68,6 @@ bridge/dry_run_server.py と test_dry_run_server.py、research/09_TRANSPORT.md�
 
 ## β0.0.7-dry-run候補
 保存成功後に盤面を更新する方式に変更。復元エラー時の上書き/実行停止、明示バックアップ復元による解除、実機グローバルコマンド10件のdry-runエイリアスを追加。既存TSVと配置形式維持。実行経路は未接続。変更後のブラウザ検査は未実施。main/正式SAVE変更なし。Actions未使用。
+
+## CoreMIDI実機突破（2026-12-05 21:19 JST）
+ユーザー実機報告: M1 Macでprobe.swift v0.0.1ビルド・起動成功（非Optionalのnil比較警告1件）。Logic MIDI入力一覧にCOMMAND SURFACE Probe Input出現。自動Learnでは再生せず、詳細表示で専用ゾーンCOMMAND SURFACE、モードなし、クラス=キーコマンド、入力=専用ポート、再生 BF 14 7F、停止 BF 15 7F を手動登録。Terminal前面でp Returnにより再生、s Returnにより停止成功。非フォーカス再生停止を実機受入。再起動維持、他音源干渉、未割当命令、自動登録、iPad接続は未検証。既存iPad Transportに試験中追加された空名のコントローラアサインメントを開く項目については削除確認未了、既存設定の一括削除禁止。main/正式SAVE不変。
