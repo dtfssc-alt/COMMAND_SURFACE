@@ -2,7 +2,7 @@
 作業版 — 正式SAVE v001 / rev001 を基点とする。未昇格。
 
 ## 唯一NEXT
-Logic .csの内部ID取得経路を調査。既知3件の読み取り・再構築の検証を別ファイルで行い、原本の書換えは実機比較まで保留。GUI/Bridge統合も継続。
+CoreMIDI専用ゾーンにサイクル切替1件（BF 17 7F）を手動追加した比較.csを取得し、既存原本との差分から自動生成条件を検証する。URL・逆アセンブル研究はユーザー指示で保留。
 
 ## 現時点の確定要求
 - 対象はiPad Air第3世代のようなiPadで使うLogic Proのキーコマンド画面のみ。ユーザーは純正のキーコマンド画面しか使わない。
@@ -83,3 +83,6 @@ bridge/dry_run_server.py と test_dry_run_server.py、research/09_TRANSPORT.md�
 
 ## .cs構造解析（2026-12-05）
 ユーザー添付原本95992 bytes、MROF/FCSS、LE32長さ、12byte以降のフラットchunk走査が末尾まで一致。RDAF577、RGSC20、UDOM17、その他14。RDAF payload[2]==9の57件、payload offset46の1byte tag/1byte lengthフィールド候補を全件解析。payload[6:10] LE32の28種内部ID候補、正式名称一致8種。play=3 stop=5 tuner=1299。既存機材のplay/stopとも一致。原本非公開、無変更。一括登録の生成・読込は未検証。read-only scanner追加、GitHub Actionsなし。詳細 research/13_CS_FORMAT.md。
+
+## CoreMIDI主軸へ復帰（2026-12-05）
+英語一覧取得（既報2176件の日英照合、原本非公開）。Logicローカル翻訳リソースに英語キーと日本語値を確認。内部ID完全表は未取得。URLスキームと関連シンボルを発見したが applelogicpro://?befehlid=1299 はユーザー実機でチューナー起動せず。逆アセンブルの範囲指定が効かず巨大出力となったためユーザー指示で打切り、追加解析なし。CoreMIDI主軸に復帰。次は手動1件追加前後の.cs比較、原本保持、自動生成ファイルの実機読込は未実施。公開GUI・正式SAVE不変。
