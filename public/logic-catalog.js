@@ -16,5 +16,12 @@ function parse(text){
  if(!rows.length||rows.length>10000)throw Error("一覧件数が不正");
  return rows;
 }
-root.LogicCatalog={parse};
+function validateArchive(rows){
+ if(!Array.isArray(rows)||rows.length>10000)throw Error("旧命令一覧が不正");
+ const seen=new Set();return rows.map(c=>{
+ if(!c||typeof c.category!=="string"||!c.category.trim()||c.category.length>400||typeof c.label!=="string"||!c.label.trim()||c.label.length>400||c.id!=="logic:"+JSON.stringify([c.category,c.label])||seen.has(c.id))throw Error("旧命令IDが不正");
+ seen.add(c.id);return {id:c.id,category:c.category,label:c.label,key:"",touchBar:""};
+ });
+}
+root.LogicCatalog={parse,validateArchive};
 })(typeof window!=="undefined"?window:globalThis);
