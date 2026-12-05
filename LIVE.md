@@ -2,7 +2,7 @@
 作業版 — 正式SAVE v001 / rev001 を基点とする。未昇格。
 
 ## 唯一NEXT
-CoreMIDI専用ゾーンの再起動後維持、他音源への非干渉、未キー割当コマンドの直接実行を実機確認。割当一括登録の安全な方法を調査しGUI/Bridge統合へ。
+CoreMIDI専用ポートのプロセス再起動後の割当維持を実機確認、他音源非干渉を確認。安全な一括登録方法を調査しGUI/Bridge統合へ。
 
 ## 現時点の確定要求
 - 対象はiPad Air第3世代のようなiPadで使うLogic Proのキーコマンド画面のみ。ユーザーは純正のキーコマンド画面しか使わない。
@@ -71,3 +71,6 @@ bridge/dry_run_server.py と test_dry_run_server.py、research/09_TRANSPORT.md�
 
 ## CoreMIDI実機突破（2026-12-05 21:19 JST）
 ユーザー実機報告: M1 Macでprobe.swift v0.0.1ビルド・起動成功（非Optionalのnil比較警告1件）。Logic MIDI入力一覧にCOMMAND SURFACE Probe Input出現。自動Learnでは再生せず、詳細表示で専用ゾーンCOMMAND SURFACE、モードなし、クラス=キーコマンド、入力=専用ポート、再生 BF 14 7F、停止 BF 15 7F を手動登録。Terminal前面でp Returnにより再生、s Returnにより停止成功。非フォーカス再生停止を実機受入。再起動維持、他音源干渉、未割当命令、自動登録、iPad接続は未検証。既存iPad Transportに試験中追加された空名のコントローラアサインメントを開く項目については削除確認未了、既存設定の一括削除禁止。main/正式SAVE不変。
+
+## 未割当コマンド実機合格（2026-12-05）
+ユーザー報告: チューナーを表示/非表示（キーボード未割当）を専用ゾーンに BF 16 7F で登録、Terminalのxで表示、再度xで非表示成功。直接キーコマンド実行・トグルの実機成立。全2176件の実行を保証するものではない。CoreMIDI統一経路を第一候補とし、登録自動化・ポート再生成後の紐付け・他音源非干渉は未検証。正式SAVE/main不変。
