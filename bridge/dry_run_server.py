@@ -14,7 +14,7 @@ COMMANDS = frozenset(("play", "stop", "play-stop", "cycle", "locators",
 ROOT = None
 TOKEN = secrets.token_urlsafe(32)
 ASSETS = {"/": "index.html", "/index.html": "index.html",
-          "/catalog.js": "catalog.js", "/surface.js": "surface.js",
+          "/catalog.js": "catalog.js", "/logic-catalog.js": "logic-catalog.js", "/surface.js": "surface.js",
           "/surface.css": "surface.css"}
 TYPES = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
          ".css": "text/css; charset=utf-8"}
