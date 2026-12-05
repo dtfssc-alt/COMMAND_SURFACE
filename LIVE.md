@@ -2,7 +2,7 @@
 作業版 — 正式SAVE v001 / rev001 を基点とする。未昇格。
 
 ## 唯一NEXT
-他音源非干渉の実機確認。安全な一括登録方法を調査しGUI/Bridge統合へ。Logic本体・Macの再起動後の永続性も確認。
+CoreMIDI割当の安全な一括登録方法を調査（既存.cs等の読み取り専用比較、OSC候補も検討）しGUI/Bridge統合へ。Logic本体・Mac再起動後の永続性は別途検査。
 
 ## 現時点の確定要求
 - 対象はiPad Air第3世代のようなiPadで使うLogic Proのキーコマンド画面のみ。ユーザーは純正のキーコマンド画面しか使わない。
@@ -77,3 +77,6 @@ bridge/dry_run_server.py と test_dry_run_server.py、research/09_TRANSPORT.md�
 
 ## プロセス再起動実機合格（2026-12-05）
 ユーザー報告: probeをqで終了し、同じ /tmp/COMMAND_SURFACE_TEST.Z0muZb/probe を再起動。再アサインなしでp/s/x/x/p/sすべて正常動作。現行環境でのプロセス再起動後のMIDIポート再認識と割当維持を受入。Logic本体やMacの再起動、再ビルド後、他音源非干渉、一括登録は未確認。正式SAVE/main不変。
+
+## 他音源共存実機合格（2026-12-05）
+ユーザー報告: 普段の制作環境でLogicのみ意図通り反応、他音源の誤発音なし、パラメータ・操作子変化なし。現行3命令・現行環境に限り非干渉を受入。CoreMIDIを主実行経路の第一候補に採用。全命令・全MIDI機器への一般化は未検証。一括登録、Logic/Mac再起動、iPad接続は未解決。main/正式SAVE不変。
