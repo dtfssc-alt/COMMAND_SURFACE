@@ -1,0 +1,7 @@
+# R05 dry-run integration candidate
+2026-12-05 JST
+Base GUI main 2765e8cfaa062dacb0a4cc18f8dd03d18eb8bd33. Research branch public/ is a candidate, not production. Version β0.0.4-dry-run. No tile layout changes. Start from research checkout: python3 bridge/dry_run_server.py --public public. Open printed 127.0.0.1 URL on same computer. Settings > 通信試験に接続, enter token printed by server. Status checks mode/protocol only; token authentication occurs on first command. Commands use stable catalog IDs, no automatic retry, one in-flight request at a time (repeats may be dropped), disconnect on errors. All accepted messages explicitly report executed=false; no real Logic control. No token storage. Public origin cannot activate adapter. No LAN exposure. Browser UI/JS candidate not yet executed, Safari and Mac untested. TLS/pairing future. Existing 149 catalog IDs retained. bounce-region is accepted server ID but catalog entry not yet reconciled, so not testable from existing GUI unless corresponding entry added later.
+Server tests executed in Linux container after copying source from connector; git hash-object matched repository blobs:
+dry_run_server.py a323ef3bc64cba5ce741509df23349b3f599e6fb
+test_dry_run_server.py 3a898a617244849749d8e7ff03b39e5d3c886551
+python -m unittest -v: test_assets, test_command, test_status all OK, 3 tests in 1.517s. No Actions. Direct container GitHub download failed DNS; connector fetch succeeded. No claim of Mac or browser testing. Main and formal SAVE unchanged.
