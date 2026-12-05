@@ -1,8 +1,8 @@
 # 復活の呪文 / 運用ルール
 ## 復元
 - https://github.com/dtfssc-alt/COMMAND_SURFACE/tree/save-current を正本として確認。save-latest と照合。
-- 固定SOURCE（公開仮ページ受入コミット）: fadae413f8c58f2b9e660b76608ff3b31d7d9bd6
-- https://command-surface.pages.dev/ は 0.0.1 の静的なデプロイ確認ページ。Logic制御機能なし。
+- 固定SOURCE（保存直前の研究基点）: 141c0e275714640d0b58c7a89007f0887cfce564。正式SAVEコミット自身に研究GUI・Bridge・更新probeを収録。公開版固定SOURCE: 2765e8cfaa062dacb0a4cc18f8dd03d18eb8bd33
+- https://command-surface.pages.dev/ は β0.0.3 のGUI試作。Logic制御機能なし。
 - Cloudflare Pages は main / build command なし / output public。GitHub App に本リポジトリの権限追加済み。ユーザーの画面でデプロイと表示を受入済み。
 ## 開発原則
 - 個人使用。配布製品にしない。排他的なページにすること自体は目的ではない。公開ページからMacの制御口を無認証でアクセス可能にしない。アカウント情報、トークン、個人用アサインセットは公開リポジトリに保存しない。
@@ -15,4 +15,4 @@
 - save-current が正本。save-latest は同じ最新正式SAVEを参照する。main は配布物を管理し、SAVE文書のためだけには更新しない。
 - READ_FIRST、RESTORE、LIVE、LOGBOOK、HANDOFF を保存。LIVEに唯一NEXTと現役タスクを置く。LOGBOOKは履歴を継承し、他文書に履歴全文を重複させない。
 - 固定SOURCEのコミットを明示し、復元できるようにする。更新時は版/revを進め、既存履歴の断絶や破壊的な強制更新を避ける。正本/最新の参照先・文書・SOURCEを照合してから昇格完了と報告する。
-- 初回なので旧SAVEの保管ブランチは不要。必要になった場合は別途設計する。
+- 旧v001は履歴 bfe6a2f7d41e23cdd23c49fa7b6757d348e702b7 に保全。破壊的更新なし。
