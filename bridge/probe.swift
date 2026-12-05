@@ -1,7 +1,6 @@
 import Foundation
 import CoreMIDI
 
-// Local-only research tool. No network, keyboard injection, or automatic recording.
 enum ProbeError: Error { case midi(String, OSStatus) }
 func check(_ status: OSStatus, _ operation: String) throws {
     if status != noErr { throw ProbeError.midi(operation, status) }
@@ -17,7 +16,7 @@ final class Probe {
     deinit { if source != 0 { MIDIEndpointDispose(source) }; if client != 0 { MIDIClientDispose(client) } }
     func sendCC(_ number: UInt8, _ value: UInt8) throws {
         var list = MIDIPacketList()
-        let bytes: [UInt8] = [0xBF, number, value] // MIDI channel 16
+        let bytes: [UInt8] = [0xBF, number, value]
         let status = withUnsafeMutablePointer(to: &list) { ptr -> OSStatus in
             let start = MIDIPacketListInit(ptr)
             return bytes.withUnsafeBufferPointer { buf in
@@ -30,17 +29,16 @@ final class Probe {
 }
 do {
     let probe = try Probe()
-    print("COMMAND SURFACE Probe v0.0.2 — virtual MIDI source, channel 16")
-    print("CC 20=play, 21=stop, 22=tuner, 23=cycle, 24=rewind.")
-    print("Enter p/s/x/c/r to send; d p / d s / d x / d c / d r to send once after 5 seconds; q to exit.")
-    print("Use an empty disposable project. No command is sent until you explicitly type one.")
+    print("COMMAND SURFACE Probe v0.0.3 — channel 16")
+    print("p=play s=stop x=tuner c=cycle r=rewind f=forward a=pause q=quit")
+    print("Use an empty disposable project. Explicit input only.")
     while let line = readLine() {
         let s = line.trimmingCharacters(in: .whitespacesAndNewlines)
         if s == "q" { break }
         let delayed = s.hasPrefix("d ")
         let key = delayed ? String(s.dropFirst(2)) : s
-        guard let cc: UInt8 = ["p":20,"s":21,"x":22,"c":23,"r":24][key] else { print("Unknown input"); continue }
-        if delayed { print("Sending once in 5 seconds; switch focus to Finder."); Thread.sleep(forTimeInterval: 5) }
+        guard let cc: UInt8 = ["p":20,"s":21,"x":22,"c":23,"r":24,"f":25,"a":26][key] else { print("Unknown input"); continue }
+        if delayed { print("Sending once in 5 seconds"); Thread.sleep(forTimeInterval: 5) }
         try probe.sendCC(cc, 127)
         Thread.sleep(forTimeInterval: 0.06)
         try probe.sendCC(cc, 0)
