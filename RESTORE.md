@@ -1,7 +1,7 @@
 # 復活の呪文 / 運用ルール
 ## 復元
 - https://github.com/dtfssc-alt/COMMAND_SURFACE/tree/save-current を正本として確認。save-latest と照合。
-- 固定SOURCE（v003実機受入、v004も変更なし）: e5ab2798866202494d921436a3c7434fc88d8dbb。生成原本・Verify v0.0.1・Engine v0.0.1/v0.0.2・prepare7・Probe v0.0.3を収録。公開版固定SOURCE: 2765e8cfaa062dacb0a4cc18f8dd03d18eb8bd33。研究GUI β0.0.7-dry-runは従来のまま。
+- 固定SOURCE（v003実機受入、v005も維持）: e5ab2798866202494d921436a3c7434fc88d8dbb。生成原本・Verify v0.0.1・Engine v0.0.1/v0.0.2・prepare7・Probe v0.0.3を収録。公開版固定SOURCE: 2765e8cfaa062dacb0a4cc18f8dd03d18eb8bd33。研究GUI β0.0.7-dry-runは従来のまま。
 - https://command-surface.pages.dev/ は β0.0.3 のGUI試作。Logic制御機能なし。
 - Cloudflare Pages は main / build command なし / output public。GitHub App に本リポジトリの権限追加済み。ユーザーの画面でデプロイと表示を受入済み。
 ## 開発原則
@@ -18,3 +18,4 @@
 - 旧v001は履歴 bfe6a2f7d41e23cdd23c49fa7b6757d348e702b7 に保全。破壊的更新なし。
 - 旧v002は履歴 1ce65ac0702e372d0f288b04cbe4587ccdef121f に保全。個人用.cs原本はMacのDownloadsに保持し、GitHubへ掲載しない。
 - 旧v003は履歴 6640137a60b1cba49689a3e07975265d1b0fe50a に保全。v004は設計更新のみ。最新設計 research/16_PAGE_PAIR_DESIGN.md を優先し、旧資料のトランスポート状態取得・ページ仕様・通信候補との矛盾は最新設計を採用。
+- 旧v004は履歴 0b9ffec0810c355a8ea952535a6f4328c01d31c7 に保全。v005は研究成果昇格、既存実機受入SOURCEと公開GUIを変更しない。追加研究コード7本と派生数値表は本SAVEに収録。詳細 research/18_FULL_ID_MAP.md。個人資料は非公開ZIPとMacに保管し、公開リポへのアップロード禁止。名前付き表はZIPから復元し、数値表はGitHubから取得可。
