@@ -6,3 +6,16 @@
 @media(orientation:portrait){:root{--tilefont:clamp(10px,1.85vw,16px);--bar:clamp(48px,8dvh,70px)}.transport{gap:0}#bar{padding:0 1%}.lcd{width:34%}#bar button{min-width:26px}}
 
 .chosen{color:#007aff;flex-shrink:0;margin-left:10px}.catalog-panel{display:flex;flex-direction:column;gap:9px;padding:14px;overflow:auto;min-height:0}.catalog-panel textarea,.catalog-panel select{width:100%;background:#fff;color:#111;border:1px solid #c8c8cf;border-radius:6px;font:inherit;padding:8px;min-height:35px}.catalog-panel textarea{resize:vertical}.catalog-panel .muted{padding:0}.catalog-panel .row{border-radius:6px}.tile.empty{border-color:transparent}#surface:has(#editbar:not([hidden])) .tile.empty{border-color:#555}
+
+/* β0.0.4 page navigation; tile geometry unchanged. */
+.page-nav{touch-action:none;user-select:none;-webkit-user-select:none}
+.page-nav button:disabled{opacity:.25;cursor:default}
+.lcd.page-nav button{font-size:clamp(24px,4vw,40px)!important;line-height:1;padding:0 8px}
+.page-swipe{flex:1;min-width:0;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;cursor:ew-resize}
+#page-number,#edit-number{font-variant-numeric:tabular-nums;white-space:nowrap}
+#pages{gap:6px}#pages i{background:#666;flex:none}#pages i.active{background:#eee}
+.edit-nav{position:absolute;left:2%;display:flex;align-items:center;height:85%;gap:3px;color:#007aff;font-size:clamp(11px,1.6vw,18px);min-width:22%}
+.edit-nav button{font-size:clamp(21px,3vw,32px);min-width:26px;padding:4px}
+.popover.confirm-page{transform:translate(-50%,-50%);width:min(320px,88vw);text-align:center;overflow:hidden}
+.popover.confirm-page::before{display:none}.confirm-title{font-weight:600;padding:20px 12px 8px}.confirm-message{padding:0 18px 20px;font-size:.9em}.confirm-buttons{display:flex;border-top:1px solid #d1d1d6}.confirm-buttons .row{justify-content:center;border:0;flex:1;color:#007aff;background:transparent}.confirm-buttons .row+.row{border-left:1px solid #d1d1d6}.confirm-buttons .row.delete{color:#ff3b30}
+@media(max-width:480px){#editbar>span{font-size:12px}.edit-nav{left:1%;gap:0}.edit-nav button{min-width:20px;padding:2px}#done{right:1%;padding:6px}}
