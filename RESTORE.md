@@ -30,4 +30,8 @@
 - GUIの固定原本は be1cb5e303dee20ee89371379eca3898114fd953、数値表は旧正式SAVE f3ed123591f3c755a4b72ed341ae9a19979a0c09。SOURCE ZIPのビルドはこれらからハッシュ照合して資産を取得。
 - GitHub上で上記アーカイブのGit blob・内容照合が成立し、save-current/save-latestが同一コミットへ進んだときにのみv007正式SAVE成立。候補ブランチだけでは正式SAVE扱いにしない。
 - 保存アーカイブを展開して1.0.0の内側ZIPをDownloadsへ展開。旧常駐アプリをメニュー終了し、`cd "$HOME/Downloads/COMMAND_SURFACE_MAC_HOST_1.0.0" && /bin/bash build_and_run.sh`。/Applicationsへ設置する。旧バンドルはバックアップ保持。配置・認証・MIDIマップを消さない。Mac実機のmapping.jsonは既存パスを使う。
-- 1.0.0は公証未了。Developer ID Application署名＋Hardened Runtime＋notarytool＋staple＋Mac/iPad確認。秘密鍵/認証情報をチャット・GitHub・SOURCEへ含めない。公証前の署名・設置で実用環境を壊さない。Actionsなし。
+- 1.0.0はDeveloper ID Application署名＋Hardened Runtime＋notarytool＋staple＋Mac/iPad確認まで合格。秘密鍵/認証情報をチャット・GitHub・SOURCEへ含めない。公証前の署名・設置で実用環境を壊さない。Actionsなし。
+
+## v008 完成品の復元（優先）
+- v007正本 6603de18b39ef303a654dab70907c7202880ce11 を履歴保全。SOURCE・公開GUIは変更なし。通常の復元はユーザーMac内の ~/Downloads/COMMAND_SURFACE_NOTARY_1.0.0/COMMAND_SURFACE_1.0.0_NOTARIZED.zip を別フォルダへ展開し、codesign --verify --deep --strict、xcrun stapler validate、spctl --assess --type execute --verbose=4 で検査してから既存アプリを退避・設置する。復元時に再署名しない。既存mapping、Logic設定、配置、ペアリング保持。アプリZIPだけでLogicの設定は復元されない。
+- 完成品ZIPはMacで生成済み、別媒体保全および展開後検証は未確認。個人用のため公開GitHubには格納しない。必要なら非公開バックアップ。ビルドから再現するときは mac-host/SIGNING_NOTARY.md を参照し、新しい署名・公証を行う。

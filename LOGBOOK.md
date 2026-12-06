@@ -39,3 +39,8 @@
 - 0.0.5 LAN/iPad認証とLogic操作、0.0.6 IP代替URLコピー・アイコン修繕。0.0.7コピー改善（単独実機検査省略）、0.0.8双方向同期/正本保存・表示ページ独立を9/9実機受入。
 - 0.0.9永続ペアリング90日、自動LAN、ログイン起動、/Applications正式設置の実機6/6合格。ユーザー「はい問題ないと思います」。β0.0.9実機ログにビルド/固定マップ/専用MIDI/LAN待機PASS。ユーザーは1.0.0正式SAVE・Apple公証を希望。
 - 1.0.0は表記/版番号/ログ名のみ変更。MIDI、通信、認証、同期、配置、GUI挙動は不変。LAN/auth29/29、Layout15/15、固定マップ9/9、JS模擬試験・Swift構文・ZIP検査合格。1.0.0実機ビルド・公証未了。SOURCEハッシュはHANDOFF。旧v006履歴、公開main、他プロジェクト維持、Actions未使用。
+
+## 2026-12-06 JST / v008 rev008
+- 1.0.0 Mac実機ビルド合格。キーチェーン上のidentity検索は0件、直接APIでは秘密鍵の署名・検証成功、証明書チェーン検証成功。純正codesignによる署名は失敗。秘密鍵書き出し失敗。既存Application.p12を対話で正しいパスワード入力してMAC verified OK、rcodesign 0.29.0でテストMach-O署名成功。既存証明書を再発行せず成功。
+- 1.0.0 arm64本体を複製しrcodesign署名、純正codesign厳格検証合格。Hardened Runtime/Appleタイムスタンプ確認。notarytool Accepted、staple/validate、Gatekeeper Notarized Developer ID。ローカル公証済みZIP生成。/Applications正式設置、Gatekeeper再合格。最終実機5/5受入。開発完了。
+- 署名手順をmac-host/SIGNING_NOTARY.mdへ記録。SOURCE原本・旧資産・公開main保持。ZIP実体はユーザーMacのみ、外部保全未確認。Actions未使用。

@@ -1,6 +1,6 @@
 # 申し送り
-v007 / rev007 — 旧v006情報は以下に履歴として保持
-- READ_FIRST → RESTORE → LIVE → HANDOFF → LOGBOOK。唯一NEXTはMac常駐アプリの骨格（LIVE H01）。GUIは受入済み、見た目や操作を再設計しない。
+v008 / rev008 — 最新情報を先に参照、旧記述は履歴
+- READ_FIRST → RESTORE → LIVE → HANDOFF → LOGBOOK。開発完了、新規NEXTなし。GUIは受入済み、見た目や操作を再設計しない。
 - 公開GUI β0.0.6 SOURCE be1cb5e303dee20ee89371379eca3898114fd953。本SAVE public/ に同一blob全9点（HTML/CSS/JS/catalog、manifest、SVG、PNG3）を収録。Cloudflare main/public。研究GUI β0.0.7-dry-runは別候補。research-current bda2262b59cbdca2342caedf24d693a5be3ac657 の最新研究記録19〜21を本SAVEにも収録。旧固定受入SOURCE e5ab2798866202494d921436a3c7434fc88d8dbb 保持。
 - 固定エンジン原本 bridge/COMMAND_SURFACE_fixed_v002.py（blob 220caffd2e12be274a0384e23c0096c78ee3287d）、bridge/COMMAND_SURFACE_fixed_probe.swift（blob 380ca257a6dc73b94a4235c2764df13eec8420d9）。原本ZIPからバイト一致確認済み。依存 assign_v002.py と AX v003は既存本SAVE。歴史的試験用のコードを本番起動経路に混ぜない。
 - Mac側に展開済み COMMAND_SURFACE_FIXED_v002 と LAST_INSTALLED_FOLDER.txt、実機mapping.json。ユーザーの実機フォルダ Downloads/COMMAND_SURFACE_FIXED_1834au2x。実際のフォルダはLAST_INSTALLED_FOLDER.txtを優先。schema_version=1、signals辞書はID文字列→3byte配列、commandsに2176行。ポート COMMAND SURFACE Probe Input、ch16、0xBF、1..127、1メッセージ、0 release不要。18 CCは実機ファイルを読み、勝手に再計算・再登録しない。旧probeは終了してから同名ポートを一つだけ生成。
@@ -12,10 +12,16 @@ v007 / rev007 — 旧v006情報は以下に履歴として保持
 ## v007 最新申し送り（先に読む。旧H01 NEXTの記述を上書き）
 - β0.0.9最終検査: /Applications設置・アイコン正常、起動時GUIなし/LAN自動開始、iPadからLogic操作、アプリ終了/再起動後コード不要、配置・相互同期維持、Mac再起動後ログイン常駐の6/6をユーザーが実機合格と報告。ビルドログ BUILD PASS /Applications/COMMAND SURFACE.app、固定資産9/9、各パッチ、アイコン、実機ビルド合格。runtimeログはN02 initialized=true、2176行/2174信号、専用MIDIポート、LAN待機開始。ログ単独ではLogic発動を保証しない。
 - β0.0.8でN02 9/9受入。Mac正本 ~/Library/Application Support/COMMAND SURFACE/layout-v1.json、認証は同配下 Private/pairing-v1.json（非公開）、mappingは既存DownloadsのLAST_INSTALLED_FOLDER.txt/指定パスを再利用。単一ペア、90日。Mac/iPad表示ページ独立。旧仮命令IDは正式カタログから再割当すると実機で動作。初期仮名称全部の自動移行は未完。アイコン復活済み。IPコピーは実装、Safariのユニバーサルクリップボード問題は未確定。Chrome経由接続可能。IP接続受入、.local未解決。
-- 1.0.0: CFBundleShortVersionString 1.0.0、CFBundleVersion 10、ホスト・ローカルGUIの版表示と診断ログ名変更のみ。元GUI β0.0.6と固定表・MIDI・LAN・認証・同期エンジン不変。機械検査LAN/auth29/29、Layout15/15、固定マップ9/9、JS同期/adapter/paste4、Swift構文、ZIP合格。Mac実ビルドと署名後の検査未了。ビルドは従来ad-hoc。
+- 1.0.0: CFBundleShortVersionString 1.0.0、CFBundleVersion 10、ホスト・ローカルGUIの版表示と診断ログ名変更のみ。元GUI β0.0.6と固定表・MIDI・LAN・認証・同期エンジン不変。機械検査LAN/auth29/29、Layout15/15、固定マップ9/9、JS同期/adapter/paste4、Swift構文、ZIP合格。Mac実機ビルドおよび公証後の実機検査合格。ビルド時ad-hoc、完成品はDeveloper ID署名・公証済み。
 - 完成SOURCE保管先: mac-host/COMMAND_SURFACE_MAC_HOST_SAVE_v007.zip。外側SHA256 ed312adc1c2a246161dc66337021257cfcede258bb9bf802b95de90d56abd3e3、Git blob 386c18d21a9741056bd9344f0f3f6df7bebe1e87。
 - 内包する受入原本 COMMAND_SURFACE_MAC_HOST_0.0.9.zip SHA256 ed3dba81c1aeb456266e81abd7476465274861a4b15facd387dc05c274603e21。
 - 内包する完成版 COMMAND_SURFACE_MAC_HOST_1.0.0.zip SHA256 5766ca5d4b8a057b6bb79d7d2ac1585c5ca84b6b6882f2a0e32b5f068a5f4323。
 - GUIの固定原本は be1cb5e303dee20ee89371379eca3898114fd953、数値表は旧正式SAVE f3ed123591f3c755a4b72ed341ae9a19979a0c09。SOURCE ZIPのビルドはこれらからハッシュ照合して資産を取得。
 - GitHub上で上記アーカイブのGit blob・内容照合が成立し、save-current/save-latestが同一コミットへ進んだときにのみv007正式SAVE成立。候補ブランチだけでは正式SAVE扱いにしない。
-- 唯一NEXT: 1.0.0実機ビルドとDeveloper ID署名・公証。Apple開発者登録済みとのユーザー情報があるが現行の有効な署名identityは未確認。公証の成功は未確認。秘密情報不要の事前確認から始める。公開main、他プロジェクト、Logic設定を変えない。Actionsなし。
+- v007はコミット 6603de18b39ef303a654dab70907c7202880ce11 で成立。SOURCE ZIPはGit blob一致、正本・最新ともに同一コミットへ昇格済み。
+
+## v008 最終受入（2026-12-06 JST）
+- 1.0.0 Mac実ビルド成功、arm64。固定GUI9/9、各パッチ、固定表、アイコン、版表示合格。Developer ID Application署名はrcodesign 0.29.0 + 既存Application.p12の対話パスワード入力で成功。macOS純正codesign厳格検証、Hardened Runtime、Appleタイムスタンプ、署名済みリソース13点を確認。Apple公証Accepted、stapler staple/validate、spctl accepted/source=Notarized Developer ID。
+- /Applications/COMMAND SURFACE.app に公証済みバンドルを設置、旧バンドル退避。最終実機5/5（常駐、Mac Logic操作、iPad Logic操作、アサイン色配置保持、双方向同期）をユーザー報告で受入。v009ではなくMac Host 1.0.0の完成。機能SOURCE変更なし。
+- 完成品: ~/Downloads/COMMAND_SURFACE_NOTARY_1.0.0/COMMAND_SURFACE_1.0.0_NOTARIZED.zip をユーザーMacで生成しSHA256表示済み。ZIP原本はチャット/GitHubへ未転送、外部バックアップ・ZIP再展開検証は未確認。個人利用のため公開配布しない。公証済みアプリから再ビルド不要で復元可（個人mapping等は別途保持）。
+- 署名の再現手順 mac-host/SIGNING_NOTARY.md。キーチェーンidentity検索は未修復だが署名経路確立済み。署名資産・パスワード・個人設定は非公開。main、research-current、他プロジェクト不変、Actionsなし。開発完了。
