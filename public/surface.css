@@ -19,3 +19,13 @@
 .popover.confirm-page{transform:translate(-50%,-50%);width:min(320px,88vw);text-align:center;overflow:hidden}
 .popover.confirm-page::before{display:none}.confirm-title{font-weight:600;padding:20px 12px 8px}.confirm-message{padding:0 18px 20px;font-size:.9em}.confirm-buttons{display:flex;border-top:1px solid #d1d1d6}.confirm-buttons .row{justify-content:center;border:0;flex:1;color:#007aff;background:transparent}.confirm-buttons .row+.row{border-left:1px solid #d1d1d6}.confirm-buttons .row.delete{color:#ff3b30}
 @media(max-width:480px){#editbar>span{font-size:12px}.edit-nav{left:1%;gap:0}.edit-nav button{min-width:20px;padding:2px}#done{right:1%;padding:6px}}
+
+/* β0.0.5: same geometry, two clipped grid layers only during navigation. */
+.page-viewport{position:relative;min-height:0;min-width:0;overflow:hidden}
+.page-viewport>.grid{height:100%;width:100%}
+#fixed-viewport{background:#292929}
+.page-preview{position:absolute;inset:0;pointer-events:none;user-select:none}
+.tiles-preview{grid-template-rows:repeat(3,minmax(0,1fr));padding-bottom:0}
+.fixed-preview{grid-template-rows:minmax(0,1fr);background:#292929}
+.page-moving .page-viewport{pointer-events:none}
+.page-moving .page-viewport>.grid{will-change:transform}
