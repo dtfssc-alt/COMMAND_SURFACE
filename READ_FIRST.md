@@ -1,7 +1,6 @@
 # COMMAND SURFACE — READ FIRST
-正式SAVE v005 / rev005 — 2026-12-06 JST
-CoreMIDI 7命令実機合格（うち3件外部生成）。同一CC固定値3種の独立識別・単発反復を実機受入。Logic Pro 12.4 日本語全2176行の内部ID取得完了（2174 unique ID、27カテゴリ、1..3911）。全件実行は未検査。
-最新成果 research/17_FIXED_CC_VALUE_RESULT.md、research/18_FULL_ID_MAP.md、research/logic_12_4_ja_row_ids.json。名前付き表・個人原本は非公開復元ZIP（HANDOFF参照）。本番固定登録エンジン未実装。現行Macは試験設定のまま。
-公開GUI β0.0.3、研究GUI β0.0.7-dry-run（実送信未接続）。旧トランスポート窓のページ切替化、タイルスワイプ廃止、独立LANペア設計は research/16_PAGE_PAIR_DESIGN.md。
-再開時は本ファイル、RESTORE.md、LIVE.md、HANDOFF.md、LOGBOOK.md の順に読む。正本 save-current、save-latest 同内容。唯一NEXT は LIVE.md。対象は COMMAND_SURFACE のみ。他3プロジェクトを変更しない。
-固定受入SOURCE e5ab2798866202494d921436a3c7434fc88d8dbb。
+正式SAVE v006 / rev006 — 2026-12-06 JST
+GUI β0.0.6 はユーザー受入済み。公開main固定SOURCE be1cb5e303dee20ee89371379eca3898114fd953。3ページ保護、末尾追加/削除、重複配置、指追従、アイコン完成。通信・実送信は未接続。以後GUIは不具合修正と本体接続に必要な変更のみ。
+Logic Pro 12.4 全2176行/2174 unique ID取得済み。固定エンジンv002のMac PREPARE PASS、10実用命令のMIDI送信とユーザー暫定受入済み。旧4096探索は完了、再探索・再登録を開始条件にしない。実際のmapping.jsonを使う。全件実行、Logic再保存検証、Mac再起動、全件非干渉未検査。
+最新設計 research/22_MAC_HOST_NEXT.md、固定登録結果 research/23_FIXED_V002_RESULT.md。非公開原本はHANDOFF参照。旧v003固定SOURCE e5ab2798866202494d921436a3c7434fc88d8dbb も維持。
+再開順 READ_FIRST → RESTORE → LIVE → HANDOFF → LOGBOOK。正本 save-current、save-latest 同一。唯一NEXTはLIVE。対象はCOMMAND_SURFACEのみ。他3プロジェクト変更禁止。

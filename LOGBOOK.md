@@ -27,3 +27,9 @@
 ## 2026-12-06 JST / v005 rev005
 - 同一CC固定値3種の独立発動・単発反復実機受入。AX読み取りを利用して5→80→132→全2176命令を取得。探索範囲1..4096、実在ID最大3911、重複2組で2174種類。元JA一覧、AXログ、JSON、TSVの全行再照合合格。詳細 research/17_FIXED_CC_VALUE_RESULT.md、research/18_FULL_ID_MAP.md。
 - 原本研究コード7本と個人情報を除く数値対応表を正式SAVEへ収録。非公開復元ZIPに原本23点を保全しSHA256照合。固定受入SOURCE、main、研究GUIは維持。旧v004履歴保全。Actions未使用。唯一NEXTは実在IDのみの本番固定登録候補エンジン。全件実行未確認、Mac現行は試験設定。
+
+## 2026-12-06 JST / v006 rev006
+- 固定登録v001は歴史原本に専用ゾーンが存在し停止。v002は現行専用ゾーン外を保持、Mac PREPARE PASS 2174 ID/2176行、1922非カタログID除去、18 CC。ユーザーの実用10命令送信と「大丈夫そうです」を暫定受入。全件実行・Logic再保存VERIFY・Mac再起動は未確認。原本ZIP回収、engine/probe blob一致で本SAVEに保全。
+- Cloudflare GUI β0.0.4→0.0.5→0.0.6。最小3ページ、追加末尾/最終ページのみ削除、重複許可、自動保存、指追従、アイコン、早戻しの重心調整、270ms矢印・削除アニメーション、感度調整。β0.0.6 DOM/Storageスタブ16/16合格。ユーザー「GUIはこれで良いと思います」で受入。公開SOURCE be1cb5e303dee20ee89371379eca3898114fd953、本SAVEに同一blob。Cloudflare独立配信確認なし。
+- Macメニューバー常駐本体、共通GUI表示/非表示、Macで検索編集、iPad相互同期、Mac正本、接続URL表示/コピー/代替IP、再接続仕様を確定。GUI先行工程終了。次はMac骨格。詳細 research/19〜23。
+- 旧v005・個人原本保持。main/research-current変更なし。Actions手動実行なし。唯一NEXT H01。

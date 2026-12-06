@@ -1,10 +1,10 @@
 # 申し送り
-正式SAVE v005 / rev005
-- READ_FIRST → RESTORE → LIVE → HANDOFF → LOGBOOK。唯一NEXTはLIVE先頭。固定受入SOURCE e5ab2798866202494d921436a3c7434fc88d8dbb、公開main β0.0.3 commit 2765e8cfaa062dacb0a4cc18f8dd03d18eb8bd33、研究GUI β0.0.7-dry-run。実送信未接続。
-- 専用ゾーン COMMAND SURFACE、モードなし、入力 COMMAND SURFACE Probe Input、ch16。既存7命令実機合格、3件外部生成。詳細 research/15_ASSIGNMENT_ENGINE.md。固定CC27値1/64/127でチューナー/早戻し/早送り、単発連続も実機合格。research/17_FIXED_CC_VALUE_RESULT.md。
-- 全2176命令行・2174 unique ID、27分類、範囲1..3911をAX v003実機ログで取得。重複1846/1858は各2カテゴリ。同名でもカテゴリ維持。research/18_FULL_ID_MAP.md、research/logic_12_4_ja_row_ids.json。再探索は不要。全命令の実行は未確認。
-- 非公開復元ZIP COMMAND_SURFACE_SAVE_v005_PRIVATE_RESEARCH.zip をユーザーに提供。日本語完全表JSON/TSV、成功ログ、元一覧、研究スクリプト、marker段階の.cs、SHA256一覧を収録。再開時はZIPを必要に応じ添付してもらうか会話添付から回収。数値表はGitHubにも保存。個人原本・ユーザー設定は公開しない。Mac上の初期原本と英語一覧、4096-ID試験時の.csは別途Downloadsに保持。現行は探索用設定で原状復帰未確認。
-- bridge/COMMAND_SURFACE_assign_v002.py は小規模エンジン。v002 --prepare-currentは歴史的5件状態専用。追加探索コード7本は原本一致で本SAVEに収録。batch v004 --scanは旧AX v002呼出と誤った2176 unique判定が残る。成功したのはAX v003。再実行不要。
-- 次は非試験基準設定とバックアップを確認し、実在2174 IDに限定した固定登録候補を作る。安定CC/value表、既存設定保持、衝突検査。全件の発動は未検査。優先命令の実機受入、非フォーカス再生停止、他音源非干渉、再保存・Mac再起動・大量登録性能が後続。AX権限は研究用。
-- 最新設計 research/16_PAGE_PAIR_DESIGN.md 必読。旧トランスポート窓をページ切替、タイル上ページスワイプ廃止、検索全件・ページ数と割当数の分離。GUI先行・自動保存。Mac内蔵Webサーバー/LAN/58371候補、独立ペア、初回認証・記憶・自動再接続、他ペア誤接続防止、旧機材対応下限未確定。GUI/実行アダプタ分離。将来他DAW等への応用は現在の完成を優先し必須範囲外。
-- 正式SAVE昇格はユーザー指示時のみ。main、他3プロジェクト変更禁止。Actions節約。
+正式SAVE v006 / rev006
+- READ_FIRST → RESTORE → LIVE → HANDOFF → LOGBOOK。唯一NEXTはMac常駐アプリの骨格（LIVE H01）。GUIは受入済み、見た目や操作を再設計しない。
+- 公開GUI β0.0.6 SOURCE be1cb5e303dee20ee89371379eca3898114fd953。本SAVE public/ に同一blob全9点（HTML/CSS/JS/catalog、manifest、SVG、PNG3）を収録。Cloudflare main/public。研究GUI β0.0.7-dry-runは別候補。research-current bda2262b59cbdca2342caedf24d693a5be3ac657 の最新研究記録19〜21を本SAVEにも収録。旧固定受入SOURCE e5ab2798866202494d921436a3c7434fc88d8dbb 保持。
+- 固定エンジン原本 bridge/COMMAND_SURFACE_fixed_v002.py（blob 220caffd2e12be274a0384e23c0096c78ee3287d）、bridge/COMMAND_SURFACE_fixed_probe.swift（blob 380ca257a6dc73b94a4235c2764df13eec8420d9）。原本ZIPからバイト一致確認済み。依存 assign_v002.py と AX v003は既存本SAVE。歴史的試験用のコードを本番起動経路に混ぜない。
+- Mac側に展開済み COMMAND_SURFACE_FIXED_v002 と LAST_INSTALLED_FOLDER.txt、実機mapping.json。ユーザーの実機フォルダ Downloads/COMMAND_SURFACE_FIXED_1834au2x。実際のフォルダはLAST_INSTALLED_FOLDER.txtを優先。schema_version=1、signals辞書はID文字列→3byte配列、commandsに2176行。ポート COMMAND SURFACE Probe Input、ch16、0xBF、1..127、1メッセージ、0 release不要。18 CCは実機ファイルを読み、勝手に再計算・再登録しない。旧probeは終了してから同名ポートを一つだけ生成。
+- 2176行/2174 ID/27分類、重複1846/1858（カテゴリ違い）は表示上保持。数値表 research/logic_12_4_ja_row_ids.json。全命令の実行保証なし。実機10命令送信とユーザー「大丈夫そうです」を暫定受入、Logic再保存VERIFY未提示。詳細 research/23_FIXED_V002_RESULT.md。
+- 非公開復元ZIP2点: COMMAND_SURFACE_SAVE_v005_PRIVATE_RESEARCH.zip SHA256 1932437bdbaf629a053749bc0d68a65f4f1f1037509e2e78ca1574a31205cc33、COMMAND_SURFACE_FIXED_v002.zip SHA256 8c8f37f9b47cd7dd90ce6f66ca4b9e3633eccfd3a73ea6f37141a8c3b5c6a4f2。今回実ファイル確認。前者は23原本＋manifest、後者は7点（名前付き全表、固定エンジン、probe、依存、手順、当時検査結果）。ユーザーのMacに保持し公開禁止。必要時会話添付から回収、なければユーザーにZIP添付依頼。最終実機mapping.jsonと.csはMacにのみ存在、今回未回収。再生成より既存mapping読込優先。
+- Mac本体設計 research/22_MAC_HOST_NEXT.md 必読。メニューバー常駐、起動時非表示、GUI任意表示、接続URLとコピー・IP代替、手動再接続、Mac正本、双方向同期、表示ページは独立。非フォーカス再生停止の既存成功を活用。通信の実装前はloopback限定。
+- 正式SAVEは指示時のみ、mainは公開GUIの実装時のみ。Actions節約。個人設定や認証情報の公開禁止。他3プロジェクト変更禁止。
