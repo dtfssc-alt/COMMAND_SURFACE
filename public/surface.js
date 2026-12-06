@@ -8,7 +8,7 @@ try{const saved=JSON.parse(localStorage.getItem(CATALOG_KEY)||"[]");if(Array.isA
 function parseCatalog(text,defaultCategory){const out=[];let cat=defaultCategory;for(const raw of text.split(/\r?\n/)){const line=raw.trim();if(!line)continue;if(/^\[\d+\]$/.test(line)){const k=Number(line.slice(1,-1));if(k>=0&&k<categories.length){cat=k;continue}}if(categories.includes(line)){cat=categories.indexOf(line);continue}out.push({label:line,category:cat})}return out}
 
 const palette={red:"#ff3b30",yellow:"#ffcc00",green:"#30c557",cyan:"#55c5ec",blue:"#007aff",purple:"#af52de",gray:"#929297"};
-const LEGACY_KEY="command-surface.layout.v1", KEY="command-surface.layout.v2", VERSION="β0.0.5";
+const LEGACY_KEY="command-surface.layout.v1", KEY="command-surface.layout.v2", VERSION="β0.0.6";
 let editing=false, selected=null, category=null, drag=null, toastTimer, pointers=new Set(), multi=false;
 const defaults=()=>initial.map(({id,color})=>({id,color}));
 const blank=()=>Array(24).fill(null);
@@ -20,10 +20,10 @@ try{const raw=localStorage.getItem(KEY),legacy=localStorage.getItem(LEGACY_KEY);
 function snapshot(){return {version:2,pages,active}}
 function save(){try{if(loadWarning)throw Error("以前の保存データが未復元");localStorage.setItem(KEY,JSON.stringify(snapshot()));return true}catch(e){notify("自動保存できません。配置を書き出してください");return false}}
 function applyPages(next,index){const before={pages,active,tiles};pages=next;active=index;tiles=pages[active];if(!save()){({pages,active,tiles}=before);return false}return true}
-function showPage(index){if(index<0||index>=pages.length||index===active)return;finishMotion();resetGesture();closePop();beginMotion(Math.sign(index-active),index);settleMotion(true,0,220)}
+function showPage(index){if(index<0||index>=pages.length||index===active)return;finishMotion();resetGesture();closePop();beginMotion(Math.sign(index-active),index);settleMotion(true,0,270)}
 function addPage(){finishMotion();resetGesture();closePop();if(applyPages([...pages,blank()],pages.length))render()}
 function canDelete(){return pages.length>3&&active===pages.length-1}
-function deletePage(){if(!canDelete())return;finishMotion();resetGesture();closePop();if(applyPages(pages.slice(0,-1),active-1))render()}
+function deletePage(){if(!canDelete())return;finishMotion();resetGesture();closePop();const target=active-1;beginMotion(-1,target);settleMotion(true,0,270,pages.slice(0,-1))}
 function renderPages(){const label=(active+1)+" / "+pages.length;for(const id of ["page-number","edit-number"])$(id).textContent=label;for(const id of ["page-prev","edit-prev"])$(id).disabled=active===0;for(const id of ["page-next","edit-next"])$(id).disabled=active===pages.length-1;const dots=$("pages");dots.replaceChildren();dots.setAttribute("aria-label",label+"ページ");const lo=Math.max(0,Math.min(active-7,pages.length-15));for(let i=lo;i<Math.min(pages.length,lo+15);i++){const d=document.createElement("i");d.className=i===active?"active":"";d.setAttribute("aria-hidden","true");dots.append(d)}}
 function notify(s){clearTimeout(toastTimer);$("toast").textContent=s;$("toast").hidden=false;toastTimer=setTimeout(()=>$("toast").hidden=true,1400)}
 const hostAdapter={connected:false,execute(id){return {ok:false,reason:"未接続"}}};
@@ -56,23 +56,23 @@ function beginMotion(dir,index){
 }
 function paintMotion(fraction){if(!motion)return;motion.fraction=fraction;for(const p of motion.parts){transform(p.root,fraction*p.width);if(p.preview)transform(p.preview,(motion.dir+fraction)*p.width)}}
 function finishMotion(){if(!motion)return;const m=motion;motion=null;clearTimeout(m.timer);for(const p of m.parts){p.root.style.transition="none";p.root.style.transform="";if(p.preview)p.preview.remove();p.root.style.transition=""}$("surface").classList.remove("page-moving");if(m.committed)render()}
-function settleMotion(commit,velocity=0,arrowDuration=0){
- if(!motion)return;const m=motion;if(commit&&(m.index<0||m.index>=pages.length||!applyPages(pages,m.index)))commit=false;
+function settleMotion(commit,velocity=0,arrowDuration=0,nextPages=pages){
+ if(!motion)return;const m=motion;if(commit&&(m.index<0||m.index>=nextPages.length||!applyPages(nextPages,m.index)))commit=false;
  m.committed=commit;m.settling=true;if(commit)renderPages();
  const target=commit?-m.dir:0, distance=Math.abs(target-m.fraction);
- const ms=reduced()?0:arrowDuration||Math.round(clamp(120+distance*180-Math.abs(velocity)*95,85,300));
+ const ms=reduced()?0:arrowDuration||Math.round(clamp(145+distance*190-Math.abs(velocity)*85,115,340));
  if(!ms||distance<0.002){finishMotion();return}
  // Force the initial transform to be committed before enabling the transition.
  for(const p of m.parts){void p.root.offsetWidth;p.root.style.transition="transform "+ms+"ms cubic-bezier(.18,.72,.24,1)";if(p.preview)p.preview.style.transition=p.root.style.transition}
  paintMotion(target);m.timer=setTimeout(()=>{if(motion===m)finishMotion()},ms+45);
 }
 function swipeFraction(dx,scale,dir,index,width){const f=dx*scale/Math.max(1,width);return index<0||index>=pages.length?clamp(f*.25,-.13,.13):clamp(f,-.96,.96)}
-function swipeDecision(dx,dy,velocity,fraction,valid){return valid&&Math.abs(dx)>Math.abs(dy)*1.3&&((Math.abs(dx)>=28&&Math.abs(fraction)>=.29)||(Math.abs(dx)>=18&&Math.abs(velocity)>=.55&&Math.sign(velocity)===Math.sign(dx)))}
+function swipeDecision(dx,dy,velocity,fraction,valid){return valid&&Math.abs(dx)>Math.abs(dy)*1.3&&((Math.abs(dx)>=34&&Math.abs(fraction)>=.35)||(Math.abs(dx)>=24&&Math.abs(velocity)>=.68&&Math.sign(velocity)===Math.sign(dx)))}
 function updateSwipe(e){
  if(!swipe||swipe.id!==e.pointerId)return;
  const s=swipe,dx=e.clientX-s.x,dy=e.clientY-s.y,now=performance.now();
  if(now-s.lastTime>0){s.velocity=(e.clientX-s.lastX)/Math.max(1,now-s.lastTime);s.lastX=e.clientX;s.lastTime=now}
- if(!s.axis&&Math.hypot(dx,dy)>7)s.axis=Math.abs(dx)>Math.abs(dy)*1.3?"x":"y";
+ if(!s.axis&&Math.hypot(dx,dy)>10)s.axis=Math.abs(dx)>Math.abs(dy)*1.3?"x":"y";
  if(s.axis!=="x")return;
  const dir=dx<0?1:-1,index=active+dir;
  if(!motion||motion.dir!==dir){finishMotion();beginMotion(dir,index)}
@@ -82,10 +82,10 @@ function cancelSwipe(){swipe=null;if(motion&&!motion.settling)settleMotion(false
 for(const id of ["page-prev","edit-prev"])$(id).onclick=()=>{cancelSwipe();showPage(active-1)};
 for(const id of ["page-next","edit-next"])$(id).onclick=()=>{cancelSwipe();showPage(active+1)};
 for(const id of ["page-swipe","edit-swipe"]){const area=$(id);
- area.addEventListener("pointerdown",e=>{if(e.button!==0||!e.isPrimary||pointers.size||swipe)return;finishMotion();const width=Math.max(1,$("tiles-viewport").clientWidth);swipe={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,lastTime:performance.now(),velocity:0,axis:null,scale:width/Math.max(110,area.clientWidth)};area.setPointerCapture(e.pointerId)});
+ area.addEventListener("pointerdown",e=>{if(e.button!==0||!e.isPrimary||pointers.size||swipe)return;finishMotion();const width=Math.max(1,$("tiles-viewport").clientWidth);swipe={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,lastTime:performance.now(),velocity:0,axis:null,scale:width*.90/Math.max(110,area.clientWidth)};area.setPointerCapture(e.pointerId)});
  area.addEventListener("pointermove",updateSwipe);
  area.addEventListener("pointerup",e=>{if(!swipe||swipe.id!==e.pointerId)return;const s=swipe,now=performance.now(),dx=e.clientX-s.x,dy=e.clientY-s.y;const v=now-s.lastTime>95?0:s.velocity;
- if(!motion&&Math.abs(dx)>7&&Math.abs(dx)>Math.abs(dy)*1.3){const dir=dx<0?1:-1;beginMotion(dir,active+dir)}
+ if(!motion&&Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.3){const dir=dx<0?1:-1;beginMotion(dir,active+dir)}
  swipe=null;if(!motion)return;const dir=dx<0?1:-1;if(dir!==motion.dir){finishMotion();beginMotion(dir,active+dir)}
  const fraction=swipeFraction(dx,s.scale,dir,motion.index,motion.parts[0].width);if(!reduced())paintMotion(fraction);
  settleMotion(s.axis!=="y"&&swipeDecision(dx,dy,v,fraction,motion.index>=0&&motion.index<pages.length),v);
@@ -94,7 +94,7 @@ for(const id of ["page-swipe","edit-swipe"]){const area=$(id);
 }
 window.addEventListener("blur",()=>{swipe=null;finishMotion()});window.addEventListener("resize",()=>{swipe=null;finishMotion()});
 document.addEventListener("visibilitychange",()=>{if(document.hidden){swipe=null;finishMotion()}});
-$("settings").onclick=menu;$("done").onclick=()=>setEdit(false);$("shade").onclick=closePop;$("views").onclick=()=>notify("キーコマンド表示のみ");document.querySelectorAll("[data-cmd]").forEach(b=>b.onclick=()=>execute(b.dataset.cmd,b));window.addEventListener("resize",closePop);document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop()});
+$("settings").onclick=menu;$("done").onclick=()=>setEdit(false);$("shade").onclick=closePop;document.querySelectorAll("[data-cmd]").forEach(b=>b.onclick=()=>execute(b.dataset.cmd,b));window.addEventListener("resize",closePop);document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop()});
 function endDrag(){if(!drag)return;clearTimeout(drag.timer);clearInterval(drag.repeat);document.querySelectorAll(".dragging,.target").forEach(n=>n.classList.remove("dragging","target"));drag=null}
 function tileAt(x,y){return document.elementFromPoint(x,y)?.closest(".tile")}
 let chord=null;
