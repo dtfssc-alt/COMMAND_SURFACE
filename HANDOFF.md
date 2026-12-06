@@ -1,5 +1,5 @@
 # 申し送り
-正式SAVE v006 / rev006
+v007 / rev007 — 旧v006情報は以下に履歴として保持
 - READ_FIRST → RESTORE → LIVE → HANDOFF → LOGBOOK。唯一NEXTはMac常駐アプリの骨格（LIVE H01）。GUIは受入済み、見た目や操作を再設計しない。
 - 公開GUI β0.0.6 SOURCE be1cb5e303dee20ee89371379eca3898114fd953。本SAVE public/ に同一blob全9点（HTML/CSS/JS/catalog、manifest、SVG、PNG3）を収録。Cloudflare main/public。研究GUI β0.0.7-dry-runは別候補。research-current bda2262b59cbdca2342caedf24d693a5be3ac657 の最新研究記録19〜21を本SAVEにも収録。旧固定受入SOURCE e5ab2798866202494d921436a3c7434fc88d8dbb 保持。
 - 固定エンジン原本 bridge/COMMAND_SURFACE_fixed_v002.py（blob 220caffd2e12be274a0384e23c0096c78ee3287d）、bridge/COMMAND_SURFACE_fixed_probe.swift（blob 380ca257a6dc73b94a4235c2764df13eec8420d9）。原本ZIPからバイト一致確認済み。依存 assign_v002.py と AX v003は既存本SAVE。歴史的試験用のコードを本番起動経路に混ぜない。
@@ -8,3 +8,14 @@
 - 非公開復元ZIP2点: COMMAND_SURFACE_SAVE_v005_PRIVATE_RESEARCH.zip SHA256 1932437bdbaf629a053749bc0d68a65f4f1f1037509e2e78ca1574a31205cc33、COMMAND_SURFACE_FIXED_v002.zip SHA256 8c8f37f9b47cd7dd90ce6f66ca4b9e3633eccfd3a73ea6f37141a8c3b5c6a4f2。今回実ファイル確認。前者は23原本＋manifest、後者は7点（名前付き全表、固定エンジン、probe、依存、手順、当時検査結果）。ユーザーのMacに保持し公開禁止。必要時会話添付から回収、なければユーザーにZIP添付依頼。最終実機mapping.jsonと.csはMacにのみ存在、今回未回収。再生成より既存mapping読込優先。
 - Mac本体設計 research/22_MAC_HOST_NEXT.md 必読。メニューバー常駐、起動時非表示、GUI任意表示、接続URLとコピー・IP代替、手動再接続、Mac正本、双方向同期、表示ページは独立。非フォーカス再生停止の既存成功を活用。通信の実装前はloopback限定。
 - 正式SAVEは指示時のみ、mainは公開GUIの実装時のみ。Actions節約。個人設定や認証情報の公開禁止。他3プロジェクト変更禁止。
+
+## v007 最新申し送り（先に読む。旧H01 NEXTの記述を上書き）
+- β0.0.9最終検査: /Applications設置・アイコン正常、起動時GUIなし/LAN自動開始、iPadからLogic操作、アプリ終了/再起動後コード不要、配置・相互同期維持、Mac再起動後ログイン常駐の6/6をユーザーが実機合格と報告。ビルドログ BUILD PASS /Applications/COMMAND SURFACE.app、固定資産9/9、各パッチ、アイコン、実機ビルド合格。runtimeログはN02 initialized=true、2176行/2174信号、専用MIDIポート、LAN待機開始。ログ単独ではLogic発動を保証しない。
+- β0.0.8でN02 9/9受入。Mac正本 ~/Library/Application Support/COMMAND SURFACE/layout-v1.json、認証は同配下 Private/pairing-v1.json（非公開）、mappingは既存DownloadsのLAST_INSTALLED_FOLDER.txt/指定パスを再利用。単一ペア、90日。Mac/iPad表示ページ独立。旧仮命令IDは正式カタログから再割当すると実機で動作。初期仮名称全部の自動移行は未完。アイコン復活済み。IPコピーは実装、Safariのユニバーサルクリップボード問題は未確定。Chrome経由接続可能。IP接続受入、.local未解決。
+- 1.0.0: CFBundleShortVersionString 1.0.0、CFBundleVersion 10、ホスト・ローカルGUIの版表示と診断ログ名変更のみ。元GUI β0.0.6と固定表・MIDI・LAN・認証・同期エンジン不変。機械検査LAN/auth29/29、Layout15/15、固定マップ9/9、JS同期/adapter/paste4、Swift構文、ZIP合格。Mac実ビルドと署名後の検査未了。ビルドは従来ad-hoc。
+- 完成SOURCE保管先: mac-host/COMMAND_SURFACE_MAC_HOST_SAVE_v007.zip。外側SHA256 ed312adc1c2a246161dc66337021257cfcede258bb9bf802b95de90d56abd3e3、Git blob 386c18d21a9741056bd9344f0f3f6df7bebe1e87。
+- 内包する受入原本 COMMAND_SURFACE_MAC_HOST_0.0.9.zip SHA256 ed3dba81c1aeb456266e81abd7476465274861a4b15facd387dc05c274603e21。
+- 内包する完成版 COMMAND_SURFACE_MAC_HOST_1.0.0.zip SHA256 5766ca5d4b8a057b6bb79d7d2ac1585c5ca84b6b6882f2a0e32b5f068a5f4323。
+- GUIの固定原本は be1cb5e303dee20ee89371379eca3898114fd953、数値表は旧正式SAVE f3ed123591f3c755a4b72ed341ae9a19979a0c09。SOURCE ZIPのビルドはこれらからハッシュ照合して資産を取得。
+- GitHub上で上記アーカイブのGit blob・内容照合が成立し、save-current/save-latestが同一コミットへ進んだときにのみv007正式SAVE成立。候補ブランチだけでは正式SAVE扱いにしない。
+- 唯一NEXT: 1.0.0実機ビルドとDeveloper ID署名・公証。Apple開発者登録済みとのユーザー情報があるが現行の有効な署名identityは未確認。公証の成功は未確認。秘密情報不要の事前確認から始める。公開main、他プロジェクト、Logic設定を変えない。Actionsなし。

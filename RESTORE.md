@@ -21,3 +21,13 @@
 - 旧v004は履歴 0b9ffec0810c355a8ea952535a6f4328c01d31c7 に保全。v005は研究成果昇格、既存実機受入SOURCEと公開GUIを変更しない。追加研究コード7本と派生数値表は本SAVEに収録。詳細 research/18_FULL_ID_MAP.md。個人資料は非公開ZIPとMacに保管し、公開リポへのアップロード禁止。名前付き表はZIPから復元し、数値表はGitHubから取得可。
 
 - 旧v005は履歴 d3e1212c6d1477ab9a9f155f588ffec10b30304f に保全。v006は受入済みGUIと固定エンジンv002原本、Mac本体設計を収録。研究成果・個人原本を破壊しない。最新仕様 research/22_MAC_HOST_NEXT.md を優先。名前付きカタログおよび個人.csは非公開ZIP/Macで保持。固定登録の再実行は通常の起動条件にしない。実機の既存mapping.jsonを読み、信号・版・ID整合性検査のみを先行する。
+
+## v007の最新復元規則（旧記述より優先）
+- 旧v006は f3ed123591f3c755a4b72ed341ae9a19979a0c09 に履歴保全。β0.0.9の原本を実機受入基準として保存、1.0.0は機能不変の昇格。旧SOURCE・研究・publicは保持。
+- 完成SOURCE保管先: mac-host/COMMAND_SURFACE_MAC_HOST_SAVE_v007.zip。外側SHA256 ed312adc1c2a246161dc66337021257cfcede258bb9bf802b95de90d56abd3e3、Git blob 386c18d21a9741056bd9344f0f3f6df7bebe1e87。
+- 内包する受入原本 COMMAND_SURFACE_MAC_HOST_0.0.9.zip SHA256 ed3dba81c1aeb456266e81abd7476465274861a4b15facd387dc05c274603e21。
+- 内包する完成版 COMMAND_SURFACE_MAC_HOST_1.0.0.zip SHA256 5766ca5d4b8a057b6bb79d7d2ac1585c5ca84b6b6882f2a0e32b5f068a5f4323。
+- GUIの固定原本は be1cb5e303dee20ee89371379eca3898114fd953、数値表は旧正式SAVE f3ed123591f3c755a4b72ed341ae9a19979a0c09。SOURCE ZIPのビルドはこれらからハッシュ照合して資産を取得。
+- GitHub上で上記アーカイブのGit blob・内容照合が成立し、save-current/save-latestが同一コミットへ進んだときにのみv007正式SAVE成立。候補ブランチだけでは正式SAVE扱いにしない。
+- 保存アーカイブを展開して1.0.0の内側ZIPをDownloadsへ展開。旧常駐アプリをメニュー終了し、`cd "$HOME/Downloads/COMMAND_SURFACE_MAC_HOST_1.0.0" && /bin/bash build_and_run.sh`。/Applicationsへ設置する。旧バンドルはバックアップ保持。配置・認証・MIDIマップを消さない。Mac実機のmapping.jsonは既存パスを使う。
+- 1.0.0は公証未了。Developer ID Application署名＋Hardened Runtime＋notarytool＋staple＋Mac/iPad確認。秘密鍵/認証情報をチャット・GitHub・SOURCEへ含めない。公証前の署名・設置で実用環境を壊さない。Actionsなし。

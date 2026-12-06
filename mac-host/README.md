@@ -1,0 +1,7 @@
+# Mac Host 完成SOURCE保全
+- 完成SOURCE保管先: mac-host/COMMAND_SURFACE_MAC_HOST_SAVE_v007.zip。外側SHA256 ed312adc1c2a246161dc66337021257cfcede258bb9bf802b95de90d56abd3e3、Git blob 386c18d21a9741056bd9344f0f3f6df7bebe1e87。
+- 内包する受入原本 COMMAND_SURFACE_MAC_HOST_0.0.9.zip SHA256 ed3dba81c1aeb456266e81abd7476465274861a4b15facd387dc05c274603e21。
+- 内包する完成版 COMMAND_SURFACE_MAC_HOST_1.0.0.zip SHA256 5766ca5d4b8a057b6bb79d7d2ac1585c5ca84b6b6882f2a0e32b5f068a5f4323。
+- GUIの固定原本は be1cb5e303dee20ee89371379eca3898114fd953、数値表は旧正式SAVE f3ed123591f3c755a4b72ed341ae9a19979a0c09。SOURCE ZIPのビルドはこれらからハッシュ照合して資産を取得。
+- GitHub上で上記アーカイブのGit blob・内容照合が成立し、save-current/save-latestが同一コミットへ進んだときにのみv007正式SAVE成立。候補ブランチだけでは正式SAVE扱いにしない。
+SOURCEはコードのみ。個人のmapping.json、Logic設定、配置、認証情報、署名鍵、ユーザーの実機ログを含めない。実機受入はβ0.0.9。1.0.0のビルド・公証は次工程。
