@@ -44,3 +44,9 @@
 - 1.0.0 Mac実機ビルド合格。キーチェーン上のidentity検索は0件、直接APIでは秘密鍵の署名・検証成功、証明書チェーン検証成功。純正codesignによる署名は失敗。秘密鍵書き出し失敗。既存Application.p12を対話で正しいパスワード入力してMAC verified OK、rcodesign 0.29.0でテストMach-O署名成功。既存証明書を再発行せず成功。
 - 1.0.0 arm64本体を複製しrcodesign署名、純正codesign厳格検証合格。Hardened Runtime/Appleタイムスタンプ確認。notarytool Accepted、staple/validate、Gatekeeper Notarized Developer ID。ローカル公証済みZIP生成。/Applications正式設置、Gatekeeper再合格。最終実機5/5受入。開発完了。
 - 署名手順をmac-host/SIGNING_NOTARY.mdへ記録。SOURCE原本・旧資産・公開main保持。ZIP実体はユーザーMacのみ、外部保全未確認。Actions未使用。
+
+## 2026-12-07 JST / v009 rev009
+- 固定マップ正式参照先: ~/Library/Application Support/COMMAND SURFACE/COMMAND_SURFACE_FIXED_1834au2x/mapping.json。設定は defaults のドメイン jp.dtfs.command-surface.host、キー FixedMappingPath（絶対パス文字列）。旧DownloadsのパスやLAST_INSTALLED_FOLDER.txtは歴史的な初期探索先に過ぎず、現役運用では不要。
+- 2026-12-07 JST、フォルダ全体をApplication Supportへコピーしdiff -qrで一致、設定書込・読戻し一致、アプリ再起動。ユーザーがMac/iPad両方の再生停止、旧Downloads整理後の再起動・動作に問題なしと報告。公証済みアプリのバイナリ・Logic設定・配置・ペアリングを変更せず完了。ログ出力のDownloads使用は動作依存ではない。
+- 非公開バックアップ対象: 公証済みNOTARIZED.zip、Application Support/COMMAND SURFACE全体（固定マップ、配置、認証情報を含むため非公開）、現在のLogic側のキーコマンド/MIDIアサインメント設定。新Mac復元時は固定マップを復元して絶対パスを再設定する。署名済みアプリだけではLogic操作環境は復元されない。別媒体へのバックアップ実施は未確認。
+- SOURCE・アプリ版1.0.0不変。開発完了状態を維持。公開main・研究・他プロジェクト変更なし、Actions未使用。

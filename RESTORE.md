@@ -33,5 +33,16 @@
 - 1.0.0はDeveloper ID Application署名＋Hardened Runtime＋notarytool＋staple＋Mac/iPad確認まで合格。秘密鍵/認証情報をチャット・GitHub・SOURCEへ含めない。公証前の署名・設置で実用環境を壊さない。Actionsなし。
 
 ## v008 完成品の復元（優先）
-- v007正本 6603de18b39ef303a654dab70907c7202880ce11 を履歴保全。SOURCE・公開GUIは変更なし。通常の復元はユーザーMac内の ~/Downloads/COMMAND_SURFACE_NOTARY_1.0.0/COMMAND_SURFACE_1.0.0_NOTARIZED.zip を別フォルダへ展開し、codesign --verify --deep --strict、xcrun stapler validate、spctl --assess --type execute --verbose=4 で検査してから既存アプリを退避・設置する。復元時に再署名しない。既存mapping、Logic設定、配置、ペアリング保持。アプリZIPだけでLogicの設定は復元されない。
+- v007正本 6603de18b39ef303a654dab70907c7202880ce11 を履歴保全。SOURCE・公開GUIは変更なし。通常の復元はユーザーが保管する COMMAND_SURFACE_1.0.0_NOTARIZED.zip（生成時は ~/Downloads/COMMAND_SURFACE_NOTARY_1.0.0/、整理後の保管先は未確認）を別フォルダへ展開し、codesign --verify --deep --strict、xcrun stapler validate、spctl --assess --type execute --verbose=4 で検査してから既存アプリを退避・設置する。復元時に再署名しない。既存mapping、Logic設定、配置、ペアリング保持。アプリZIPだけでLogicの設定は復元されない。
 - 完成品ZIPはMacで生成済み、別媒体保全および展開後検証は未確認。個人用のため公開GitHubには格納しない。必要なら非公開バックアップ。ビルドから再現するときは mac-host/SIGNING_NOTARY.md を参照し、新しい署名・公証を行う。
+
+## v009 固定マップ復元（最優先）
+- 固定マップ正式参照先: ~/Library/Application Support/COMMAND SURFACE/COMMAND_SURFACE_FIXED_1834au2x/mapping.json。設定は defaults のドメイン jp.dtfs.command-surface.host、キー FixedMappingPath（絶対パス文字列）。旧DownloadsのパスやLAST_INSTALLED_FOLDER.txtは歴史的な初期探索先に過ぎず、現役運用では不要。
+- 2026-12-07 JST、フォルダ全体をApplication Supportへコピーしdiff -qrで一致、設定書込・読戻し一致、アプリ再起動。ユーザーがMac/iPad両方の再生停止、旧Downloads整理後の再起動・動作に問題なしと報告。公証済みアプリのバイナリ・Logic設定・配置・ペアリングを変更せず完了。ログ出力のDownloads使用は動作依存ではない。
+- 非公開バックアップ対象: 公証済みNOTARIZED.zip、Application Support/COMMAND SURFACE全体（固定マップ、配置、認証情報を含むため非公開）、現在のLogic側のキーコマンド/MIDIアサインメント設定。新Mac復元時は固定マップを復元して絶対パスを再設定する。署名済みアプリだけではLogic操作環境は復元されない。別媒体へのバックアップ実施は未確認。
+- アプリ停止後、復元済みのマップを確認し、次のコマンドで参照先を設定して起動する。Logic側の登録は変更しない。
+```sh
+MAP="$HOME/Library/Application Support/COMMAND SURFACE/COMMAND_SURFACE_FIXED_1834au2x/mapping.json"
+test -s "$MAP" && defaults write jp.dtfs.command-surface.host FixedMappingPath -string "$MAP" && open "/Applications/COMMAND SURFACE.app"
+```
+- 既存の公証済みアプリを利用する場合、再ビルド・再署名・再公証不要。v008の署名手順は保全。
